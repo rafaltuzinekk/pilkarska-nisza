@@ -1,0 +1,1518 @@
+{
+  "editionNumber": 1,
+  "dateKey": "2026-12-14",
+  "questions": [
+    {
+      "id": "nisza-001-q1",
+      "orderIndex": 1,
+      "prompt": "Wymień klub, który wygrał Ligę Mistrzów lub Puchar Europy",
+      "hintCategory": "Kluby",
+      "answers": [
+        {
+          "id": "q1-real-madryt",
+          "canonicalName": "Real Madryt",
+          "aliases": [
+            "Real",
+            "Real Madrid",
+            "Królewscy"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 30
+        },
+        {
+          "id": "q1-barcelona",
+          "canonicalName": "FC Barcelona",
+          "aliases": [
+            "Barcelona",
+            "Barca",
+            "Blaugrana"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 26
+        },
+        {
+          "id": "q1-bayern",
+          "canonicalName": "Bayern Monachium",
+          "aliases": [
+            "Bayern",
+            "Bayern Munich",
+            "Bayern München",
+            "FC Bayern"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 22
+        },
+        {
+          "id": "q1-liverpool",
+          "canonicalName": "Liverpool",
+          "aliases": [
+            "Liverpool FC",
+            "LFC"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 18
+        },
+        {
+          "id": "q1-manchester-united",
+          "canonicalName": "Manchester United",
+          "aliases": [
+            "MU",
+            "Man Utd",
+            "Man United",
+            "Manchester Utd",
+            "United"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 14
+        },
+        {
+          "id": "q1-milan",
+          "canonicalName": "AC Milan",
+          "aliases": [
+            "Milan",
+            "Milan AC"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 10
+        },
+        {
+          "id": "q1-chelsea",
+          "canonicalName": "Chelsea",
+          "aliases": [
+            "Chelsea FC",
+            "Chelsea Londyn"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 9
+        },
+        {
+          "id": "q1-juventus",
+          "canonicalName": "Juventus",
+          "aliases": [
+            "Juve",
+            "Juventus Turyn"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 8.2
+        },
+        {
+          "id": "q1-inter",
+          "canonicalName": "Inter Mediolan",
+          "aliases": [
+            "Inter",
+            "Internazionale",
+            "Inter Milan",
+            "Inter Mediolan FC"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 7.4
+        },
+        {
+          "id": "q1-manchester-city",
+          "canonicalName": "Manchester City",
+          "aliases": [
+            "Man City",
+            "City",
+            "Manchester City FC"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 6.6
+        },
+        {
+          "id": "q1-psg",
+          "canonicalName": "Paris Saint-Germain",
+          "aliases": [
+            "PSG",
+            "Paris SG",
+            "Paris"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 5.8
+        },
+        {
+          "id": "q1-ajax",
+          "canonicalName": "Ajax Amsterdam",
+          "aliases": [
+            "Ajax",
+            "Ajaks",
+            "AFC Ajax"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 5
+        },
+        {
+          "id": "q1-dortmund",
+          "canonicalName": "Borussia Dortmund",
+          "aliases": [
+            "BVB",
+            "Borussia",
+            "Dortmund"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.5
+        },
+        {
+          "id": "q1-porto",
+          "canonicalName": "FC Porto",
+          "aliases": [
+            "Porto"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.35
+        },
+        {
+          "id": "q1-benfica",
+          "canonicalName": "Benfica Lizbona",
+          "aliases": [
+            "Benfica",
+            "SL Benfica"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.2
+        },
+        {
+          "id": "q1-marsylia",
+          "canonicalName": "Olympique Marsylia",
+          "aliases": [
+            "Marsylia",
+            "Olympique Marseille",
+            "Marseille",
+            "OM"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.05
+        },
+        {
+          "id": "q1-celtic",
+          "canonicalName": "Celtic Glasgow",
+          "aliases": [
+            "Celtic",
+            "Celtic FC"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.9
+        },
+        {
+          "id": "q1-psv",
+          "canonicalName": "PSV Eindhoven",
+          "aliases": [
+            "PSV"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.75
+        },
+        {
+          "id": "q1-feyenoord",
+          "canonicalName": "Feyenoord",
+          "aliases": [
+            "Feyenoord Rotterdam"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.6
+        },
+        {
+          "id": "q1-nottingham-forest",
+          "canonicalName": "Nottingham Forest",
+          "aliases": [
+            "Forest",
+            "Nottingham"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.9
+        },
+        {
+          "id": "q1-aston-villa",
+          "canonicalName": "Aston Villa",
+          "aliases": [
+            "Villa"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.87
+        },
+        {
+          "id": "q1-hsv",
+          "canonicalName": "Hamburger SV",
+          "aliases": [
+            "HSV",
+            "Hamburg"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.84
+        },
+        {
+          "id": "q1-crvena-zvezda",
+          "canonicalName": "Crvena Zvezda",
+          "aliases": [
+            "Czerwona Gwiazda",
+            "Czerwona Gwiazda Belgrad",
+            "Crvena Zvezda Belgrad",
+            "Red Star Belgrade",
+            "Red Star"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.81
+        },
+        {
+          "id": "q1-steaua",
+          "canonicalName": "Steaua Bukareszt",
+          "aliases": [
+            "Steaua",
+            "Steaua Bucuresti",
+            "FCSB"
+          ],
+          "tier": "ZLOTA_PILKA",
+          "points": 100,
+          "isGolden": true,
+          "priorPercent": 0.1
+        }
+      ]
+    },
+    {
+      "id": "nisza-001-q2",
+      "orderIndex": 2,
+      "prompt": "Wymień reprezentację, która wygrała Mistrzostwa Świata",
+      "hintCategory": "Reprezentacje",
+      "answers": [
+        {
+          "id": "q2-brazylia",
+          "canonicalName": "Brazylia",
+          "aliases": [
+            "Brazil",
+            "Brasil"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 30
+        },
+        {
+          "id": "q2-niemcy",
+          "canonicalName": "Niemcy",
+          "aliases": [
+            "RFN",
+            "Niemcy Zachodnie",
+            "Germany",
+            "Deutschland"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 9
+        },
+        {
+          "id": "q2-argentyna",
+          "canonicalName": "Argentyna",
+          "aliases": [
+            "Argentina"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 8.2
+        },
+        {
+          "id": "q2-francja",
+          "canonicalName": "Francja",
+          "aliases": [
+            "France"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 7.4
+        },
+        {
+          "id": "q2-wlochy",
+          "canonicalName": "Włochy",
+          "aliases": [
+            "Italy",
+            "Italia"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.5
+        },
+        {
+          "id": "q2-hiszpania",
+          "canonicalName": "Hiszpania",
+          "aliases": [
+            "Spain",
+            "España"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.35
+        },
+        {
+          "id": "q2-anglia",
+          "canonicalName": "Anglia",
+          "aliases": [
+            "England"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.9
+        },
+        {
+          "id": "q2-urugwaj",
+          "canonicalName": "Urugwaj",
+          "aliases": [
+            "Uruguay"
+          ],
+          "tier": "ZLOTA_PILKA",
+          "points": 100,
+          "isGolden": true,
+          "priorPercent": 0.1
+        }
+      ]
+    },
+    {
+      "id": "nisza-001-q3",
+      "orderIndex": 3,
+      "prompt": "Wymień polskiego piłkarza, który strzelił gola w Lidze Mistrzów (bez eliminacji)",
+      "hintCategory": "Piłkarze",
+      "answers": [
+        {
+          "id": "q3-lewandowski",
+          "canonicalName": "Robert Lewandowski",
+          "aliases": [
+            "Lewandowski",
+            "Lewy",
+            "RL9"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 30
+        },
+        {
+          "id": "q3-milik",
+          "canonicalName": "Arkadiusz Milik",
+          "aliases": [
+            "Milik",
+            "Arek Milik"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 9
+        },
+        {
+          "id": "q3-zielinski",
+          "canonicalName": "Piotr Zieliński",
+          "aliases": [
+            "Zieliński",
+            "Zielu"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 8.2
+        },
+        {
+          "id": "q3-blaszczykowski",
+          "canonicalName": "Jakub Błaszczykowski",
+          "aliases": [
+            "Błaszczykowski",
+            "Kuba Błaszczykowski",
+            "Kuba"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.5
+        },
+        {
+          "id": "q3-krzynowek",
+          "canonicalName": "Jacek Krzynówek",
+          "aliases": [
+            "Krzynówek"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.35
+        },
+        {
+          "id": "q3-bednarek",
+          "canonicalName": "Jan Bednarek",
+          "aliases": [
+            "Bednarek"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.2
+        },
+        {
+          "id": "q3-kiwior",
+          "canonicalName": "Jakub Kiwior",
+          "aliases": [
+            "Kiwior"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.05
+        },
+        {
+          "id": "q3-olisadebe",
+          "canonicalName": "Emmanuel Olisadebe",
+          "aliases": [
+            "Olisadebe",
+            "Oli"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.9
+        },
+        {
+          "id": "q3-warzycha",
+          "canonicalName": "Krzysztof Warzycha",
+          "aliases": [
+            "Warzycha"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.87
+        },
+        {
+          "id": "q3-dembinski",
+          "canonicalName": "Jacek Dembiński",
+          "aliases": [
+            "Dembiński"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.84
+        },
+        {
+          "id": "q3-pisz",
+          "canonicalName": "Leszek Pisz",
+          "aliases": [
+            "Pisz"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.81
+        },
+        {
+          "id": "q3-nowak",
+          "canonicalName": "Wiktor Nowak",
+          "aliases": [
+            "Nowak"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.78
+        },
+        {
+          "id": "q3-saganowski",
+          "canonicalName": "Marek Saganowski",
+          "aliases": [
+            "Saganowski"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.75
+        },
+        {
+          "id": "q3-jozwiak",
+          "canonicalName": "Marek Jóźwiak",
+          "aliases": [
+            "Jóźwiak"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.72
+        },
+        {
+          "id": "q3-czerwiec",
+          "canonicalName": "Ryszard Czerwiec",
+          "aliases": [
+            "Czerwiec"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.69
+        },
+        {
+          "id": "q3-staniek",
+          "canonicalName": "Ryszard Staniek",
+          "aliases": [
+            "Staniek"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.66
+        },
+        {
+          "id": "q3-dziubinski",
+          "canonicalName": "Tomasz Dziubiński",
+          "aliases": [
+            "Dziubiński"
+          ],
+          "tier": "ZLOTA_PILKA",
+          "points": 100,
+          "isGolden": true,
+          "priorPercent": 0.1
+        }
+      ]
+    },
+    {
+      "id": "nisza-001-q4",
+      "orderIndex": 4,
+      "prompt": "Wymień klub, który zdobył mistrzostwo Polski w piłce nożnej",
+      "hintCategory": "Kluby",
+      "answers": [
+        {
+          "id": "q4-legia",
+          "canonicalName": "Legia Warszawa",
+          "aliases": [
+            "Legia",
+            "CWKS Warszawa",
+            "CWKS"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 30
+        },
+        {
+          "id": "q4-lech",
+          "canonicalName": "Lech Poznań",
+          "aliases": [
+            "Lech",
+            "Kolejorz"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 9
+        },
+        {
+          "id": "q4-wisla",
+          "canonicalName": "Wisła Kraków",
+          "aliases": [
+            "Wisła",
+            "Gwardia Kraków"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 8.2
+        },
+        {
+          "id": "q4-gornik",
+          "canonicalName": "Górnik Zabrze",
+          "aliases": [
+            "Górnik"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 7.4
+        },
+        {
+          "id": "q4-ruch",
+          "canonicalName": "Ruch Chorzów",
+          "aliases": [
+            "Ruch",
+            "Unia Chorzów",
+            "Ruch Wielkie Hajduki"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 6.6
+        },
+        {
+          "id": "q4-widzew",
+          "canonicalName": "Widzew Łódź",
+          "aliases": [
+            "Widzew"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 5.8
+        },
+        {
+          "id": "q4-rakow",
+          "canonicalName": "Raków Częstochowa",
+          "aliases": [
+            "Raków"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.5
+        },
+        {
+          "id": "q4-jagiellonia",
+          "canonicalName": "Jagiellonia Białystok",
+          "aliases": [
+            "Jagiellonia",
+            "Jaga"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.35
+        },
+        {
+          "id": "q4-cracovia",
+          "canonicalName": "Cracovia",
+          "aliases": [
+            "Cracovia Kraków",
+            "Pasy"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.2
+        },
+        {
+          "id": "q4-slask",
+          "canonicalName": "Śląsk Wrocław",
+          "aliases": [
+            "Śląsk"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.05
+        },
+        {
+          "id": "q4-zaglebie-lubin",
+          "canonicalName": "Zagłębie Lubin",
+          "aliases": [
+            "Miedziowi"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.9
+        },
+        {
+          "id": "q4-piast",
+          "canonicalName": "Piast Gliwice",
+          "aliases": [
+            "Piast"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.75
+        },
+        {
+          "id": "q4-lks",
+          "canonicalName": "ŁKS Łódź",
+          "aliases": [
+            "ŁKS"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.6
+        },
+        {
+          "id": "q4-polonia-warszawa",
+          "canonicalName": "Polonia Warszawa",
+          "aliases": [
+            "Czarne Koszule"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.45
+        },
+        {
+          "id": "q4-pogon-lwow",
+          "canonicalName": "Pogoń Lwów",
+          "aliases": [],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.9
+        },
+        {
+          "id": "q4-polonia-bytom",
+          "canonicalName": "Polonia Bytom",
+          "aliases": [
+            "Ogniwo Bytom"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.87
+        },
+        {
+          "id": "q4-stal-mielec",
+          "canonicalName": "Stal Mielec",
+          "aliases": [
+            "Stal"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.84
+        },
+        {
+          "id": "q4-warta",
+          "canonicalName": "Warta Poznań",
+          "aliases": [
+            "Warta"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.81
+        },
+        {
+          "id": "q4-szombierki",
+          "canonicalName": "Szombierki Bytom",
+          "aliases": [
+            "Szombierki"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.78
+        },
+        {
+          "id": "q4-garbarnia",
+          "canonicalName": "Garbarnia Kraków",
+          "aliases": [
+            "Garbarnia"
+          ],
+          "tier": "ZLOTA_PILKA",
+          "points": 100,
+          "isGolden": true,
+          "priorPercent": 0.1
+        }
+      ]
+    },
+    {
+      "id": "nisza-001-q5",
+      "orderIndex": 5,
+      "prompt": "Wymień piłkarza, który zdobył Złotą Piłkę (Ballon d'Or)",
+      "hintCategory": "Piłkarze",
+      "answers": [
+        {
+          "id": "q5-messi",
+          "canonicalName": "Lionel Messi",
+          "aliases": [
+            "Messi",
+            "Leo Messi"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 30
+        },
+        {
+          "id": "q5-cristiano-ronaldo",
+          "canonicalName": "Cristiano Ronaldo",
+          "aliases": [
+            "CR7",
+            "Cristiano"
+          ],
+          "tier": "TRYBUNA",
+          "points": 10,
+          "isGolden": false,
+          "priorPercent": 26
+        },
+        {
+          "id": "q5-ronaldo-nazario",
+          "canonicalName": "Ronaldo Nazário",
+          "aliases": [
+            "Ronaldo",
+            "R9",
+            "Fenomeno"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 9
+        },
+        {
+          "id": "q5-zidane",
+          "canonicalName": "Zinedine Zidane",
+          "aliases": [
+            "Zidane",
+            "Zizou"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 8.2
+        },
+        {
+          "id": "q5-kaka",
+          "canonicalName": "Kaká",
+          "aliases": [
+            "Ricardo Kaká"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 7.4
+        },
+        {
+          "id": "q5-ronaldinho",
+          "canonicalName": "Ronaldinho",
+          "aliases": [
+            "Ronaldinho Gaúcho"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 6.6
+        },
+        {
+          "id": "q5-modric",
+          "canonicalName": "Luka Modrić",
+          "aliases": [
+            "Modrić"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 5.8
+        },
+        {
+          "id": "q5-benzema",
+          "canonicalName": "Karim Benzema",
+          "aliases": [
+            "Benzema"
+          ],
+          "tier": "LAWKA",
+          "points": 30,
+          "isGolden": false,
+          "priorPercent": 5
+        },
+        {
+          "id": "q5-rodri",
+          "canonicalName": "Rodri",
+          "aliases": [
+            "Rodrigo Hernández"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.5
+        },
+        {
+          "id": "q5-dembele",
+          "canonicalName": "Ousmane Dembélé",
+          "aliases": [
+            "Dembélé"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.35
+        },
+        {
+          "id": "q5-kane",
+          "canonicalName": "Harry Kane",
+          "aliases": [
+            "Kane"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.2
+        },
+        {
+          "id": "q5-figo",
+          "canonicalName": "Luís Figo",
+          "aliases": [
+            "Figo"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 3.05
+        },
+        {
+          "id": "q5-szewczenko",
+          "canonicalName": "Andrij Szewczenko",
+          "aliases": [
+            "Szewczenko",
+            "Andriy Shevchenko",
+            "Shevchenko"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.9
+        },
+        {
+          "id": "q5-nedved",
+          "canonicalName": "Pavel Nedvěd",
+          "aliases": [
+            "Nedvěd"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.75
+        },
+        {
+          "id": "q5-cannavaro",
+          "canonicalName": "Fabio Cannavaro",
+          "aliases": [
+            "Cannavaro"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.6
+        },
+        {
+          "id": "q5-owen",
+          "canonicalName": "Michael Owen",
+          "aliases": [
+            "Owen"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.45
+        },
+        {
+          "id": "q5-rivaldo",
+          "canonicalName": "Rivaldo",
+          "aliases": [],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.3
+        },
+        {
+          "id": "q5-platini",
+          "canonicalName": "Michel Platini",
+          "aliases": [
+            "Platini"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.15
+        },
+        {
+          "id": "q5-cruyff",
+          "canonicalName": "Johan Cruyff",
+          "aliases": [
+            "Cruyff",
+            "Cruijff",
+            "Johan Cruijff"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2
+        },
+        {
+          "id": "q5-van-basten",
+          "canonicalName": "Marco van Basten",
+          "aliases": [
+            "van Basten",
+            "Basten"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 1.85
+        },
+        {
+          "id": "q5-beckenbauer",
+          "canonicalName": "Franz Beckenbauer",
+          "aliases": [
+            "Beckenbauer",
+            "Der Kaiser"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 1.7
+        },
+        {
+          "id": "q5-baggio",
+          "canonicalName": "Roberto Baggio",
+          "aliases": [
+            "Baggio"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 1.55
+        },
+        {
+          "id": "q5-weah",
+          "canonicalName": "George Weah",
+          "aliases": [
+            "Weah"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 1.4
+        },
+        {
+          "id": "q5-gullit",
+          "canonicalName": "Ruud Gullit",
+          "aliases": [
+            "Gullit"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.9
+        },
+        {
+          "id": "q5-matthaus",
+          "canonicalName": "Lothar Matthäus",
+          "aliases": [
+            "Matthäus",
+            "Matthaeus"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.87
+        },
+        {
+          "id": "q5-rummenigge",
+          "canonicalName": "Karl-Heinz Rummenigge",
+          "aliases": [
+            "Rummenigge"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.84
+        },
+        {
+          "id": "q5-muller",
+          "canonicalName": "Gerd Müller",
+          "aliases": [
+            "Müller",
+            "Mueller",
+            "Gerd Mueller"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.81
+        },
+        {
+          "id": "q5-eusebio",
+          "canonicalName": "Eusébio",
+          "aliases": [],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.78
+        },
+        {
+          "id": "q5-di-stefano",
+          "canonicalName": "Alfredo Di Stéfano",
+          "aliases": [
+            "Di Stéfano",
+            "Distefano"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.75
+        },
+        {
+          "id": "q5-jaszyn",
+          "canonicalName": "Lew Jaszyn",
+          "aliases": [
+            "Jaszyn",
+            "Lev Yashin",
+            "Yashin"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.72
+        },
+        {
+          "id": "q5-papin",
+          "canonicalName": "Jean-Pierre Papin",
+          "aliases": [
+            "Papin",
+            "JPP"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.69
+        },
+        {
+          "id": "q5-stoiczkow",
+          "canonicalName": "Christo Stoiczkow",
+          "aliases": [
+            "Stoiczkow",
+            "Hristo Stoichkov",
+            "Stoichkov"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.66
+        },
+        {
+          "id": "q5-sammer",
+          "canonicalName": "Matthias Sammer",
+          "aliases": [
+            "Sammer"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.63
+        },
+        {
+          "id": "q5-keegan",
+          "canonicalName": "Kevin Keegan",
+          "aliases": [
+            "Keegan"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.6
+        },
+        {
+          "id": "q5-rossi",
+          "canonicalName": "Paolo Rossi",
+          "aliases": [
+            "Rossi"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.57
+        },
+        {
+          "id": "q5-best",
+          "canonicalName": "George Best",
+          "aliases": [
+            "Best"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.54
+        },
+        {
+          "id": "q5-charlton",
+          "canonicalName": "Bobby Charlton",
+          "aliases": [
+            "Charlton"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.51
+        },
+        {
+          "id": "q5-law",
+          "canonicalName": "Denis Law",
+          "aliases": [
+            "Law"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.48
+        },
+        {
+          "id": "q5-matthews",
+          "canonicalName": "Stanley Matthews",
+          "aliases": [
+            "Matthews"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.45
+        },
+        {
+          "id": "q5-kopa",
+          "canonicalName": "Raymond Kopa",
+          "aliases": [
+            "Kopa",
+            "Raymond Kopaszewski",
+            "Kopaszewski"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.42
+        },
+        {
+          "id": "q5-rivera",
+          "canonicalName": "Gianni Rivera",
+          "aliases": [
+            "Rivera"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.39
+        },
+        {
+          "id": "q5-sivori",
+          "canonicalName": "Omar Sívori",
+          "aliases": [
+            "Sívori"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.36
+        },
+        {
+          "id": "q5-suarez",
+          "canonicalName": "Luis Suárez Miramontes",
+          "aliases": [
+            "Luis Suárez",
+            "Suárez"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.33
+        },
+        {
+          "id": "q5-blochin",
+          "canonicalName": "Ołeh Błochin",
+          "aliases": [
+            "Błochin",
+            "Oleg Błochin",
+            "Oleg Blokhin",
+            "Blokhin"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.3
+        },
+        {
+          "id": "q5-simonsen",
+          "canonicalName": "Allan Simonsen",
+          "aliases": [
+            "Simonsen"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.27
+        },
+        {
+          "id": "q5-bielanow",
+          "canonicalName": "Igor Biełanow",
+          "aliases": [
+            "Biełanow",
+            "Igor Belanov",
+            "Belanov"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.24
+        },
+        {
+          "id": "q5-albert",
+          "canonicalName": "Flórián Albert",
+          "aliases": [
+            "Albert Flórián",
+            "Albert"
+          ],
+          "tier": "KAPITAN",
+          "points": 85,
+          "isGolden": false,
+          "priorPercent": 0.21
+        },
+        {
+          "id": "q5-masopust",
+          "canonicalName": "Josef Masopust",
+          "aliases": [
+            "Masopust"
+          ],
+          "tier": "ZLOTA_PILKA",
+          "points": 100,
+          "isGolden": true,
+          "priorPercent": 0.1
+        }
+      ]
+    }
+  ],
+  "mockHistogramBuckets": [
+    {
+      "min": 0,
+      "max": 24,
+      "players": 105
+    },
+    {
+      "min": 25,
+      "max": 49,
+      "players": 193
+    },
+    {
+      "min": 50,
+      "max": 74,
+      "players": 324
+    },
+    {
+      "min": 75,
+      "max": 99,
+      "players": 500
+    },
+    {
+      "min": 100,
+      "max": 124,
+      "players": 706
+    },
+    {
+      "min": 125,
+      "max": 149,
+      "players": 916
+    },
+    {
+      "min": 150,
+      "max": 174,
+      "players": 1089
+    },
+    {
+      "min": 175,
+      "max": 199,
+      "players": 1187
+    },
+    {
+      "min": 200,
+      "max": 224,
+      "players": 1187
+    },
+    {
+      "min": 225,
+      "max": 249,
+      "players": 1089
+    },
+    {
+      "min": 250,
+      "max": 274,
+      "players": 916
+    },
+    {
+      "min": 275,
+      "max": 299,
+      "players": 706
+    },
+    {
+      "min": 300,
+      "max": 324,
+      "players": 500
+    },
+    {
+      "min": 325,
+      "max": 349,
+      "players": 324
+    },
+    {
+      "min": 350,
+      "max": 374,
+      "players": 193
+    },
+    {
+      "min": 375,
+      "max": 399,
+      "players": 105
+    },
+    {
+      "min": 400,
+      "max": 424,
+      "players": 53
+    },
+    {
+      "min": 425,
+      "max": 449,
+      "players": 24
+    },
+    {
+      "min": 450,
+      "max": 474,
+      "players": 10
+    },
+    {
+      "min": 475,
+      "max": 500,
+      "players": 7
+    }
+  ]
+}
