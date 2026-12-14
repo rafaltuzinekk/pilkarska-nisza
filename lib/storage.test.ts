@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   PROGRESS_EVENT,
   STORAGE_KEY,
+  clearDayResult,
   completedFlags,
   computeGameStats,
   computeStreak,
@@ -14,6 +15,7 @@ import {
   serializeProgress,
   subscribeProgress,
   withDayResult,
+  withoutDayResult,
   type DayResult,
   type Progress,
 } from "./storage";
@@ -157,6 +159,28 @@ describe("computeGameStats", () => {
   });
 });
 
+describe("withoutDayResult", () => {
+  it("usuwa tylko wskazany dzień, bez mutowania wejścia", () => {
+    const before = progressWith([
+      ["nisza", "2026-12-13", 100],
+      ["nisza", "2026-12-14", 200],
+      ["w-okienko", "2026-12-14", 3],
+    ]);
+    const after = withoutDayResult(before, "nisza", "2026-12-14");
+    expect(getDayResult(after, "nisza", "2026-12-14")).toBeNull();
+    expect(getDayResult(after, "nisza", "2026-12-13")?.score).toBe(100);
+    expect(getDayResult(after, "w-okienko", "2026-12-14")?.score).toBe(3);
+    expect(getDayResult(before, "nisza", "2026-12-14")?.score).toBe(200);
+  });
+
+  it("usuwa pustą grę i zwraca wejście, gdy nie ma czego usuwać", () => {
+    const before = progressWith([["nisza", "2026-12-14", 200]]);
+    expect(withoutDayResult(before, "nisza", "2026-12-14").games).toEqual({});
+    expect(withoutDayResult(before, "nisza", "2026-12-01")).toBe(before);
+    expect(withoutDayResult(before, "more-less", "2026-12-14")).toBe(before);
+  });
+});
+
 describe("warstwa przeglądarki", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -221,5 +245,19 @@ describe("warstwa przeglądarki", () => {
     unsubscribe();
     window.dispatchEvent(new Event(PROGRESS_EVENT));
     expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("clearDayResult usuwa dzień i powiadamia subskrybentów", () => {
+    stubWindow(memoryStorage());
+    const onChange = vi.fn();
+    subscribeProgress(onChange);
+
+    saveDayResult("nisza", "2026-12-14", result(245));
+    expect(clearDayResult("nisza", "2026-12-14")).toBe(true);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(getDayResult(readProgress(), "nisza", "2026-12-14")).toBeNull();
+    // Po wyczyszczeniu można zapisać nowy wynik tego samego dnia.
+    expect(saveDayResult("nisza", "2026-12-14", result(400))).toBe(true);
+    expect(getDayResult(readProgress(), "nisza", "2026-12-14")?.score).toBe(400);
   });
 });

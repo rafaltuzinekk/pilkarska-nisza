@@ -141,6 +141,18 @@ export function withDayResult(
   };
 }
 
+/** Zwraca nowy postęp bez wyniku danego dnia (bez mutowania wejścia). Brak wpisu → wejście bez zmian. */
+export function withoutDayResult(progress: Progress, gameId: GameId, dateKey: string): Progress {
+  const days = progress.games[gameId];
+  if (!days || !(dateKey in days)) return progress;
+  const rest = { ...days };
+  delete rest[dateKey];
+  const games = { ...progress.games };
+  if (Object.keys(rest).length > 0) games[gameId] = rest;
+  else delete games[gameId];
+  return { ...progress, games };
+}
+
 /** Klucze dni z ukończoną grą; bez `gameId` — dni, w których ukończono którąkolwiek grę. */
 export function playedDateKeys(progress: Progress, gameId?: GameId): Set<string> {
   const ids = gameId ? [gameId] : GAME_IDS;
@@ -221,6 +233,24 @@ export function saveDayResult(gameId: GameId, dateKey: string, result: DayResult
 
   const current = readProgress();
   const next = withDayResult(current, gameId, dateKey, result);
+  if (next === current) return true;
+
+  try {
+    storage.setItem(STORAGE_KEY, serializeProgress(next));
+  } catch {
+    return false;
+  }
+  window.dispatchEvent(new Event(PROGRESS_EVENT));
+  return true;
+}
+
+/** Usuwa wynik dnia (narzędzie deweloperskie „Resetuj dzisiejszą grę”). Zwraca `true` po udanym zapisie. */
+export function clearDayResult(gameId: GameId, dateKey: string): boolean {
+  const storage = getStorage();
+  if (!storage) return false;
+
+  const current = readProgress();
+  const next = withoutDayResult(current, gameId, dateKey);
   if (next === current) return true;
 
   try {

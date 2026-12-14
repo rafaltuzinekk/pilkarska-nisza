@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { PlaceholderScreen } from "@/components/placeholder-screen";
+import { NiszaScreen } from "@/components/nisza/nisza-screen";
+import { getNiszaEdition } from "@/lib/nisza/edition";
 
 export const metadata: Metadata = { title: "Piłkarska Nisza" };
 
 export default function NiszaPage() {
-  return <PlaceholderScreen title="Piłkarska Nisza" message="Arena gry w budowie — Sesja 2.2" />;
+  return <NiszaScreen edition={getNiszaEdition()} />;
 }

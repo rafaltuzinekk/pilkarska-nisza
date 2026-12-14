@@ -27,6 +27,8 @@ export const NISZA_TIERS: Record<NiszaTier, NiszaTierInfo> = {
 
 export const NISZA_QUESTION_COUNT = 5;
 export const NISZA_SECONDS_PER_QUESTION = 25;
+/** Czas na przeczytanie pytania, zanim ruszy zegar odpowiedzi (pole jest wtedy zablokowane). */
+export const NISZA_READ_SECONDS = 3;
 export const NISZA_MAX_SCORE = NISZA_QUESTION_COUNT * NISZA_TIERS.ZLOTA_PILKA.points; // 500
 
 export function isNiszaTier(value: unknown): value is NiszaTier {

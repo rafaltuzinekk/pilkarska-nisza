@@ -90,6 +90,32 @@
   }
 }
 
+/* Potrząśnięcie pola po odpowiedzi spoza puli (Piłkarska Nisza). Bez animacji przy prefers-reduced-motion. */
+@keyframes nisza-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nisza-shake {
+    animation: nisza-shake 0.36s ease-in-out;
+  }
+}
+
 /* Zwężona, „meczowa” odmiana Bricolage Grotesque (oś wdth) — logo i tytuły gier. */
 @utility font-condensed {
   font-variation-settings: "wdth" 80;
