@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { GameIcon } from "@/components/icons/game-icons";
 import type { Game } from "@/lib/games";
 import { cn } from "@/lib/utils";
+import { FeaturedGameAction } from "./featured-game-action";
 
-/** Główna, wyśrodkowana karta gry flagowej: ikona → tytuł → opis → „Graj”. */
+/** Główna, wyśrodkowana karta gry flagowej: ikona → tytuł → opis → „Graj” / „Zobacz wynik”. */
 export function FeaturedGame({ game }: { game: Game }) {
   return (
     <section className="flex w-full flex-col items-center rounded-3xl border border-border bg-card p-7 text-center md:p-9">
@@ -23,12 +23,7 @@ export function FeaturedGame({ game }: { game: Game }) {
         {game.description}
       </p>
 
-      <Link
-        href={game.href}
-        className="mt-7 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-full bg-foreground text-base font-semibold text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-      >
-        Graj
-      </Link>
+      <FeaturedGameAction gameId={game.id} href={game.href} />
     </section>
   );
 }

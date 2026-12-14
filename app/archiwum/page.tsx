@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { PlaceholderScreen } from "@/components/placeholder-screen";
+import { ArchiveScreen } from "@/components/archive/archive-screen";
 
 export const metadata: Metadata = { title: "Archiwum" };
 
 export default function ArchiwumPage() {
-  return (
-    <PlaceholderScreen
-      title="Archiwum"
-      message="Tu znajdziesz zestawy pytań z poprzednich dni. Pierwsze pojawią się po starcie gier."
-    />
-  );
+  return <ArchiveScreen />;
 }

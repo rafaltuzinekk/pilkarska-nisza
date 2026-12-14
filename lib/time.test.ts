@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   formatCountdown,
+  formatDayCount,
   getWarsawParts,
+  isDateKey,
   lastWarsawDays,
   msUntilWarsawMidnight,
   nextWarsawMidnight,
+  shiftDateKey,
+  toDateKey,
+  warsawDateKey,
+  warsawMonthGrid,
   warsawMonthName,
 } from "./time";
 
@@ -104,5 +110,64 @@ describe("warsawMonthName", () => {
   it("zwraca polską nazwę miesiąca w mianowniku", () => {
     expect(warsawMonthName(new Date("2026-12-14T12:00:00Z"))).toBe("grudzień");
     expect(warsawMonthName(new Date("2026-05-31T22:30:00Z"))).toBe("czerwiec");
+  });
+});
+
+describe("klucze dat", () => {
+  it("warsawDateKey liczy dzień po czasie polskim", () => {
+    expect(warsawDateKey(new Date("2026-12-14T12:00:00Z"))).toBe("2026-12-14");
+    expect(warsawDateKey(new Date("2026-12-31T23:30:00Z"))).toBe("2027-01-01");
+  });
+
+  it("toDateKey normalizuje dni spoza zakresu", () => {
+    expect(toDateKey(2026, 12, 32)).toBe("2027-01-01");
+    expect(toDateKey(2026, 3, 0)).toBe("2026-02-28");
+  });
+
+  it("shiftDateKey przechodzi przez przełom miesiąca i roku", () => {
+    expect(shiftDateKey("2026-12-14", -1)).toBe("2026-12-13");
+    expect(shiftDateKey("2027-01-01", -1)).toBe("2026-12-31");
+    expect(shiftDateKey("2028-02-28", 1)).toBe("2028-02-29");
+    expect(shiftDateKey("2026-03-01", -1)).toBe("2026-02-28");
+  });
+
+  it("isDateKey odrzuca nieistniejące daty i zły format", () => {
+    expect(isDateKey("2026-12-14")).toBe(true);
+    expect(isDateKey("2026-02-30")).toBe(false);
+    expect(isDateKey("2026-1-05")).toBe(false);
+    expect(isDateKey("wczoraj")).toBe(false);
+  });
+});
+
+describe("warsawMonthGrid", () => {
+  it("grudzień 2026: 1.12 to wtorek → 1 puste pole, 31 dni", () => {
+    const grid = warsawMonthGrid(new Date("2026-12-14T12:00:00Z"));
+    expect(grid.monthName).toBe("grudzień");
+    expect([grid.year, grid.month]).toEqual([2026, 12]);
+    expect(grid.leadingBlanks).toBe(1);
+    expect(grid.days).toHaveLength(31);
+    expect(grid.days.filter((d) => d.isToday).map((d) => d.key)).toEqual(["2026-12-14"]);
+  });
+
+  it("luty 2028 (rok przestępny) ma 29 dni", () => {
+    const grid = warsawMonthGrid(new Date("2028-02-10T12:00:00Z"));
+    expect(grid.days).toHaveLength(29);
+    expect(grid.days[28].key).toBe("2028-02-29");
+    // 1.02.2028 to wtorek
+    expect(grid.leadingBlanks).toBe(1);
+  });
+
+  it("miesiąc zaczynający się w niedzielę ma 6 pustych pól", () => {
+    // 1.11.2026 to niedziela
+    expect(warsawMonthGrid(new Date("2026-11-15T12:00:00Z")).leadingBlanks).toBe(6);
+  });
+});
+
+describe("formatDayCount", () => {
+  it("odmienia 'dzień' / 'dni'", () => {
+    expect(formatDayCount(0)).toBe("0 dni");
+    expect(formatDayCount(1)).toBe("1 dzień");
+    expect(formatDayCount(2)).toBe("2 dni");
+    expect(formatDayCount(12)).toBe("12 dni");
   });
 });

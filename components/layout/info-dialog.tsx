@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-export type InfoKind = "profil" | "o-projekcie" | "kontakt";
+export type InfoKind = "profil" | "o-projekcie" | "kontakt" | "archiwum";
 
 const CONTENT: Record<InfoKind, { title: string; body: string[] }> = {
   profil: {
@@ -25,6 +25,13 @@ const CONTENT: Record<InfoKind, { title: string; body: string[] }> = {
       "Nowe pytania pojawiają się codziennie o północy czasu polskiego — wszyscy grają w ten sam zestaw.",
     ],
   },
+  archiwum: {
+    title: "Pełne Archiwum — wkrótce",
+    body: [
+      "Pytania z poprzednich dni udostępnimy razem z kontami graczy.",
+      "Do tego czasu twoje wyniki i seria zapisują się na tym urządzeniu.",
+    ],
+  },
   kontakt: {
     title: "Kontakt",
     body: [
@@ -39,7 +46,7 @@ interface InfoDialogProps {
   onClose: () => void;
 }
 
-/** Jeden prosty modal dla Profilu, „O projekcie” i „Kontaktu” — bez osobnych podstron. */
+/** Jeden prosty modal dla Profilu, „O projekcie”, „Kontaktu” i Archiwum — bez osobnych podstron. */
 export function InfoDialog({ kind, onClose }: InfoDialogProps) {
   const content = kind ? CONTENT[kind] : null;
 

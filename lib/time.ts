@@ -117,26 +117,104 @@ export interface CalendarDay {
   isToday: boolean;
 }
 
+/** Klucz daty "RRRR-MM-DD" z obiektu Date odczytanego w UTC (czysta data kalendarzowa). */
+function utcDateToKey(d: Date): string {
+  return [
+    d.getUTCFullYear(),
+    String(d.getUTCMonth() + 1).padStart(2, "0"),
+    String(d.getUTCDate()).padStart(2, "0"),
+  ].join("-");
+}
+
+/**
+ * Klucz daty "RRRR-MM-DD". Dzień/miesiąc spoza zakresu są normalizowane
+ * (np. 32 grudnia → 1 stycznia następnego roku).
+ */
+export function toDateKey(year: number, month: number, day: number): string {
+  // Czysta arytmetyka kalendarzowa (bez godzin), więc liczona w UTC.
+  return utcDateToKey(new Date(Date.UTC(year, month - 1, day)));
+}
+
+/** Klucz dzisiejszego dnia gry w czasie polskim, np. "2026-12-14". */
+export function warsawDateKey(now: Date): string {
+  const p = getWarsawParts(now);
+  return toDateKey(p.year, p.month, p.day);
+}
+
+const DATE_KEY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Czy tekst jest poprawnym kluczem daty "RRRR-MM-DD" (łącznie z istnieniem dnia). */
+export function isDateKey(value: string): boolean {
+  const m = DATE_KEY_RE.exec(value);
+  if (!m) return false;
+  return toDateKey(Number(m[1]), Number(m[2]), Number(m[3])) === value;
+}
+
+/** Przesuwa klucz daty o `days` dni (ujemne = wstecz). */
+export function shiftDateKey(key: string, days: number): string {
+  const m = DATE_KEY_RE.exec(key);
+  if (!m) throw new Error(`Niepoprawny klucz daty: ${key}`);
+  return toDateKey(Number(m[1]), Number(m[2]), Number(m[3]) + days);
+}
+
 /** Ostatnie `count` dni w czasie polskim, od najstarszego do dzisiejszego. */
 export function lastWarsawDays(now: Date, count = 7): CalendarDay[] {
   const today = getWarsawParts(now);
   const days: CalendarDay[] = [];
   for (let offset = count - 1; offset >= 0; offset--) {
-    // Czysta arytmetyka kalendarzowa (bez godzin), więc liczona w UTC.
     const d = new Date(Date.UTC(today.year, today.month - 1, today.day - offset));
-    const key = [
-      d.getUTCFullYear(),
-      String(d.getUTCMonth() + 1).padStart(2, "0"),
-      String(d.getUTCDate()).padStart(2, "0"),
-    ].join("-");
     days.push({
-      key,
+      key: utcDateToKey(d),
       day: d.getUTCDate(),
       weekdayShort: WEEKDAYS_SHORT_PL[d.getUTCDay()],
       isToday: offset === 0,
     });
   }
   return days;
+}
+
+export interface MonthGrid {
+  year: number;
+  /** 1–12 */
+  month: number;
+  /** Polska nazwa miesiąca w mianowniku, np. "grudzień". */
+  monthName: string;
+  /** Liczba pustych pól przed 1. dniem (tydzień zaczyna się w poniedziałek). */
+  leadingBlanks: number;
+  days: CalendarDay[];
+}
+
+/** Kalendarz bieżącego miesiąca w czasie polskim (siatka od poniedziałku). */
+export function warsawMonthGrid(now: Date): MonthGrid {
+  const today = getWarsawParts(now);
+  const daysInMonth = new Date(Date.UTC(today.year, today.month, 0)).getUTCDate();
+  const firstWeekday = new Date(Date.UTC(today.year, today.month - 1, 1)).getUTCDay();
+  const days: CalendarDay[] = [];
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(Date.UTC(today.year, today.month - 1, day));
+    days.push({
+      key: utcDateToKey(d),
+      day,
+      weekdayShort: WEEKDAYS_SHORT_PL[d.getUTCDay()],
+      isToday: day === today.day,
+    });
+  }
+  return {
+    year: today.year,
+    month: today.month,
+    monthName: MONTHS_PL[today.month - 1],
+    // getUTCDay: 0 = niedziela → w siatce od poniedziałku to 6 pustych pól.
+    leadingBlanks: (firstWeekday + 6) % 7,
+    days,
+  };
+}
+
+/** Nagłówki kolumn kalendarza, od poniedziałku. */
+export const WEEKDAYS_MONDAY_FIRST_PL = ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"] as const;
+
+/** Polska odmiana: "1 dzień", "0 dni", "2 dni", "5 dni". */
+export function formatDayCount(n: number): string {
+  return `${n} ${n === 1 ? "dzień" : "dni"}`;
 }
 
 /** Nazwa bieżącego miesiąca w Warszawie, np. "grudzień". */

@@ -52,8 +52,8 @@ export function MoreLessIcon(props: IconProps) {
 
 const ICONS: Record<GameId, (props: IconProps) => React.JSX.Element> = {
   nisza: NiszaIcon,
-  okienko: OkienkoIcon,
-  moreless: MoreLessIcon,
+  "w-okienko": OkienkoIcon,
+  "more-less": MoreLessIcon,
 };
 
 export function GameIcon({ id, ...props }: IconProps & { id: GameId }) {

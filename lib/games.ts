@@ -1,11 +1,15 @@
 /** Jedno źródło prawdy o 3 grach — używane przez ekran główny i sidebar. */
 
-export type GameId = "nisza" | "okienko" | "moreless";
+/** Id gry = slug jej podstrony; używany też w kluczach zapisu postępu (lib/storage.ts). */
+export const GAME_IDS = ["nisza", "w-okienko", "more-less"] as const;
+export type GameId = (typeof GAME_IDS)[number];
 export type GameStatus = "aktywna" | "wkrotce";
 
 export interface Game {
   id: GameId;
   name: string;
+  /** Krótka nazwa do kompaktowych przełączników (np. w Archiwum). */
+  shortName: string;
   description: string;
   href: string;
   /** Link w sidebarze, jeśli inny niż `href` (Nisza jako gra flagowa prowadzi na stronę główną). */
@@ -19,6 +23,7 @@ export const GAMES: readonly Game[] = [
   {
     id: "nisza",
     name: "Piłkarska Nisza",
+    shortName: "Nisza",
     description: "5 pytań · 25 sekund · Celuj w najrzadszą odpowiedź",
     href: "/nisza",
     sidebarHref: "/",
@@ -26,16 +31,18 @@ export const GAMES: readonly Game[] = [
     colorClass: { bg: "bg-nisza", text: "text-nisza" },
   },
   {
-    id: "okienko",
+    id: "w-okienko",
     name: "W Okienko",
+    shortName: "W Okienko",
     description: "5 nietypowych liczb · Bez limitu czasu",
     href: "/w-okienko",
     status: "wkrotce",
     colorClass: { bg: "bg-okienko", text: "text-okienko" },
   },
   {
-    id: "moreless",
+    id: "more-less",
     name: "More / Less",
+    shortName: "More / Less",
     description: "3 kategorie · 15 pojedynków",
     href: "/more-less",
     status: "wkrotce",
