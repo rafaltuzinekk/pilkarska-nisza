@@ -76,7 +76,7 @@ function Shell({ children }: { children: ReactNode }) {
 function NiszaSkeleton() {
   return (
     <div aria-hidden className="flex animate-pulse flex-col gap-4">
-      <div className="h-20 rounded-2xl bg-card" />
+      <div className="h-[138px] rounded-2xl bg-card md:h-[162px]" />
       <div className="h-44 rounded-2xl bg-card" />
       <div className="h-12 rounded-xl bg-card" />
     </div>

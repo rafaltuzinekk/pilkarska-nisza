@@ -116,6 +116,128 @@
   }
 }
 
+/* ─── Droga na Stadion (components/nisza/road) ───────────────────────────────
+   Bez prefers-reduced-motion: no-preference piłkarz stoi w pozie spoczynkowej, a flesze i błyski są ukryte. */
+.nisza-leg-a {
+  transform: rotate(9deg);
+}
+.nisza-leg-b {
+  transform: rotate(-11deg);
+}
+.nisza-arm-a {
+  transform: rotate(-8deg);
+}
+.nisza-arm-b {
+  transform: rotate(10deg);
+}
+.nisza-ball {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nisza-flash,
+.nisza-golden-flash {
+  opacity: 0;
+}
+
+@keyframes nisza-stride {
+  from {
+    transform: rotate(-34deg);
+  }
+  to {
+    transform: rotate(30deg);
+  }
+}
+
+@keyframes nisza-swing {
+  from {
+    transform: rotate(32deg);
+  }
+  to {
+    transform: rotate(-32deg);
+  }
+}
+
+@keyframes nisza-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes nisza-ball-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nisza-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0;
+  }
+}
+
+@keyframes nisza-golden-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes nisza-advance {
+  from {
+    background-color: rgb(79 180 119 / 0.35);
+  }
+  to {
+    background-color: rgb(18 18 18 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nisza-running .nisza-leg-a {
+    animation: nisza-stride 0.17s ease-in-out infinite alternate;
+  }
+  .nisza-running .nisza-leg-b {
+    animation: nisza-stride 0.17s ease-in-out infinite alternate-reverse;
+  }
+  .nisza-running .nisza-arm-a {
+    animation: nisza-swing 0.17s ease-in-out infinite alternate;
+  }
+  .nisza-running .nisza-arm-b {
+    animation: nisza-swing 0.17s ease-in-out infinite alternate-reverse;
+  }
+  .nisza-running .nisza-body {
+    animation: nisza-bob 0.17s ease-in-out infinite alternate;
+  }
+  .nisza-running .nisza-ball {
+    animation: nisza-ball-spin 0.4s linear infinite;
+  }
+  .nisza-flash {
+    animation: nisza-flash 3.4s ease-out infinite;
+  }
+  .nisza-golden-flash {
+    animation: nisza-golden-flash 0.9s ease-out var(--flash-delay, 0ms) both;
+  }
+  .nisza-advance {
+    animation: nisza-advance 2.4s ease-out both;
+  }
+}
+
 /* Zwężona, „meczowa” odmiana Bricolage Grotesque (oś wdth) — logo i tytuły gier. */
 @utility font-condensed {
   font-variation-settings: "wdth" 80;

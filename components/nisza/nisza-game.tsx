@@ -114,7 +114,10 @@ export function NiszaGame({ edition, dateKey, onStart }: NiszaGameProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <StadiumProgress score={score} />
+      <StadiumProgress
+        score={score}
+        golden={phase === "roundResult" && lastRound?.tier === "ZLOTA_PILKA"}
+      />
 
       <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card px-5 py-5">
         <div className="flex items-center justify-between text-sm">

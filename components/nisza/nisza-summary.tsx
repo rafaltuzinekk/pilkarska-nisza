@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { NiszaRoundResult } from "@/lib/nisza/game";
-import { sceneryForScore } from "@/lib/nisza/scenery";
 import { NISZA_MAX_SCORE, type NiszaQuestion } from "@/lib/nisza/types";
 import { cn } from "@/lib/utils";
+import { StadiumProgress } from "./stadium-progress";
 import { TierBadge } from "./tier-badge";
 
 interface NiszaSummaryProps {
@@ -28,15 +28,13 @@ export function NiszaSummary({ score, rounds, questions }: NiszaSummaryProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      <StadiumProgress score={score} variant="static" />
+
       <section className="flex flex-col items-center rounded-3xl border border-border bg-card px-6 py-8 text-center">
         <p className="text-sm text-muted-foreground">Dzisiejszy wynik</p>
         <p className="mt-2 font-display text-[3.5rem] leading-none font-extrabold tracking-tight tabular-nums font-condensed">
           {score}
           <span className="text-2xl text-muted-foreground"> / {NISZA_MAX_SCORE} pkt</span>
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Droga na Stadion:{" "}
-          <span className="font-semibold text-foreground">{sceneryForScore(score).name}</span>
         </p>
       </section>
 

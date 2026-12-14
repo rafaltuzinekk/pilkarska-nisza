@@ -1,7 +1,7 @@
 /**
  * Scenerie „Drogi na Stadion”: piłkarz biegnie od łąki aż po stadion finałowy
  * wraz ze skumulowanym wynikiem 0–500 pkt. Zakres dzielimy na 6 równych odcinków.
- * Sesja 2.3 zbuduje na tym pełną animację; na razie służy paskowi postępu.
+ * Geometria sceny i kamery: lib/nisza/road.ts; grafika: components/nisza/road/.
  */
 
 import { NISZA_MAX_SCORE } from "./types";
