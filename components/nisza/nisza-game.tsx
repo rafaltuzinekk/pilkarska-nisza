@@ -70,7 +70,7 @@ export function NiszaGame({ edition, dateKey, onStart }: NiszaGameProps) {
   }, [phase, index, rounds, questions, dateKey, edition.editionNumber]);
 
   if (phase === "finished") {
-    return <NiszaSummary score={score} rounds={rounds} questions={questions} />;
+    return <NiszaSummary score={score} rounds={rounds} edition={edition} />;
   }
 
   if (phase === "intro") {

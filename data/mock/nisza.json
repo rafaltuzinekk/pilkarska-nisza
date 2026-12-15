@@ -309,7 +309,8 @@
           "tier": "ZLOTA_PILKA",
           "points": 100,
           "isGolden": true,
-          "priorPercent": 0.1
+          "priorPercent": 0.1,
+          "note": "W finale w 1986 roku bramkarz Helmuth Duckadam obronił wszystkie cztery rzuty karne Barcelony."
         }
       ]
     },
@@ -411,7 +412,8 @@
           "tier": "ZLOTA_PILKA",
           "points": 100,
           "isGolden": true,
-          "priorPercent": 0.1
+          "priorPercent": 0.1,
+          "note": "Pierwszy mistrz świata: w finale w 1930 roku pokonał u siebie Argentynę 4:2, a drugi tytuł zdobył w 1950 roku."
         }
       ]
     },
@@ -613,7 +615,8 @@
           "tier": "ZLOTA_PILKA",
           "points": 100,
           "isGolden": true,
-          "priorPercent": 0.1
+          "priorPercent": 0.1,
+          "note": "Pierwszy Polak z golem w Lidze Mistrzów: 3 marca 1993 roku trafił dla Club Brugge w meczu z Rangers (1:1)."
         }
       ]
     },
@@ -847,7 +850,8 @@
           "tier": "ZLOTA_PILKA",
           "points": 100,
           "isGolden": true,
-          "priorPercent": 0.1
+          "priorPercent": 0.1,
+          "note": "Jedyne mistrzostwo Polski zdobyła w 1931 roku, wyprzedzając Wisłę Kraków."
         }
       ]
     },
@@ -1408,7 +1412,8 @@
           "tier": "ZLOTA_PILKA",
           "points": 100,
           "isGolden": true,
-          "priorPercent": 0.1
+          "priorPercent": 0.1,
+          "note": "W 1962 roku strzelił gola Brazylii w finale mistrzostw świata i jako jedyny piłkarz Czechosłowacji zdobył Złotą Piłkę."
         }
       ]
     }

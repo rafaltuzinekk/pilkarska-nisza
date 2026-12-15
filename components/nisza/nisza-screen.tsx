@@ -44,7 +44,7 @@ export function NiszaScreen({ edition }: { edition: NiszaEdition }) {
         <NiszaSummary
           score={saved.score}
           rounds={parseNiszaDetails(saved.details)?.rounds ?? null}
-          questions={edition.questions}
+          edition={edition}
         />
       ) : (
         <NiszaGame

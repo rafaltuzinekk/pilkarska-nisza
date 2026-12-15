@@ -30,6 +30,10 @@
   --color-okienko: #f0b429;
   --color-moreless: #5b8def;
 
+  /* Progi Niszy bez własnego koloru gry; pełna mapa: components/nisza/tier-styles.ts */
+  --color-trybuna: #b5b4ae;
+  --color-kapitan: #f59a52;
+
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-bricolage), var(--font-jakarta), sans-serif;
   --font-display: var(--font-bricolage), var(--font-jakarta), sans-serif;

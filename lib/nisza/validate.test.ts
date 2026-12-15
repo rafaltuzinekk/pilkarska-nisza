@@ -36,6 +36,12 @@ describe("paczka mock data/mock/nisza.json", () => {
     ]);
   });
 
+  it("każda Złota Piłka ma ciekawostkę", () => {
+    for (const q of edition.questions) {
+      expect(q.answers.find((a) => a.isGolden)?.note?.trim()).toBeTruthy();
+    }
+  });
+
   it("pule mają pełne listy zwycięzców (stan na grudzień 2026)", () => {
     const sizes = edition.questions.map((q) => q.answers.length);
     // 24 zwycięzców PE/LM, 8 mistrzów świata, 20 mistrzów Polski, 48 laureatów Złotej Piłki.

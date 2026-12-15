@@ -1,8 +1,8 @@
 import type { NiszaRoundResult } from "@/lib/nisza/game";
+import { formatPlayerPercent } from "@/lib/nisza/stats";
 import { cn } from "@/lib/utils";
 import { TierBadge } from "./tier-badge";
-
-const percentFormat = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 });
+import { tierStyle } from "./tier-styles";
 
 interface RoundSummaryProps {
   round: NiszaRoundResult;
@@ -16,14 +16,14 @@ interface RoundSummaryProps {
  */
 export function RoundSummary({ round, isLast, onNext }: RoundSummaryProps) {
   const answered = round.endReason === "answered";
-  const golden = round.tier === "ZLOTA_PILKA";
+  const style = tierStyle(round.tier);
 
   return (
     <section
       aria-live="polite"
       className={cn(
         "flex flex-col items-center gap-3 rounded-2xl border bg-card px-5 py-6 text-center",
-        golden ? "border-okienko/60" : "border-border",
+        style.border,
       )}
     >
       <p className="text-sm text-muted-foreground">
@@ -43,7 +43,7 @@ export function RoundSummary({ round, isLast, onNext }: RoundSummaryProps) {
         <span
           className={cn(
             "font-display text-xl font-extrabold tabular-nums",
-            round.points > 0 ? (golden ? "text-okienko" : "text-nisza") : "text-muted-foreground",
+            style.text,
           )}
         >
           +{round.points} pkt
@@ -54,7 +54,7 @@ export function RoundSummary({ round, isLast, onNext }: RoundSummaryProps) {
         <p className="text-sm text-muted-foreground">
           Tę odpowiedź podało{" "}
           <span className="font-semibold text-foreground tabular-nums">
-            {percentFormat.format(round.priorPercent)}%
+            {formatPlayerPercent(round.priorPercent)}
           </span>{" "}
           graczy
         </p>

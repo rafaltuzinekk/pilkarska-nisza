@@ -50,6 +50,8 @@ export interface NiszaAnswer {
   isGolden: boolean;
   /** Odsetek graczy podających tę odpowiedź (na razie dane przykładowe). */
   priorPercent: number;
+  /** Jednozdaniowa ciekawostka pokazywana po grze na liście odpowiedzi. */
+  note?: string;
 }
 
 export type NiszaOrderIndex = 1 | 2 | 3 | 4 | 5;
