@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatCountdown,
+  formatDateKey,
   formatDayCount,
   getWarsawParts,
   isDateKey,
@@ -129,6 +130,12 @@ describe("klucze dat", () => {
     expect(shiftDateKey("2027-01-01", -1)).toBe("2026-12-31");
     expect(shiftDateKey("2028-02-28", 1)).toBe("2028-02-29");
     expect(shiftDateKey("2026-03-01", -1)).toBe("2026-02-28");
+  });
+
+  it("formatDateKey zapisuje datę po polsku i nie przesuwa dnia", () => {
+    expect(formatDateKey("2026-12-16")).toBe("16 grudnia 2026");
+    expect(formatDateKey("2027-01-01")).toBe("1 stycznia 2027");
+    expect(() => formatDateKey("wczoraj")).toThrow();
   });
 
   it("isDateKey odrzuca nieistniejące daty i zły format", () => {

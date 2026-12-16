@@ -1,6 +1,6 @@
 /** Jedno źródło prawdy o 3 grach — używane przez ekran główny i sidebar. */
 
-/** Id gry = slug jej podstrony; używany też w kluczach zapisu postępu (lib/storage.ts). */
+/** Id gry jest kluczem zapisu postępu (lib/storage.ts), więc nie wolno go zmieniać. Adres: `href`. */
 export const GAME_IDS = ["nisza", "w-okienko", "more-less"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type GameStatus = "aktywna" | "wkrotce";
@@ -35,8 +35,8 @@ export const GAMES: readonly Game[] = [
     name: "W Okienko",
     shortName: "W Okienko",
     description: "5 nietypowych liczb · Bez limitu czasu",
-    href: "/w-okienko",
-    status: "wkrotce",
+    href: "/okienko",
+    status: "aktywna",
     colorClass: { bg: "bg-okienko", text: "text-okienko" },
   },
   {

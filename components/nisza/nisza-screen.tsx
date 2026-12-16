@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
+import { DevResetButton, GameShell, LoadError } from "@/components/game/screen-parts";
 import { useGameProgress } from "@/components/progress/use-game-progress";
 import { useTodayKey } from "@/components/progress/use-today-key";
 import { submitNiszaResult } from "@/lib/nisza/client-api";
@@ -11,8 +12,6 @@ import { clearDayResult, getDayResult } from "@/lib/storage";
 import { NiszaGame } from "./nisza-game";
 import { NiszaSummary } from "./nisza-summary";
 import { useNiszaToday } from "./use-nisza-today";
-
-const IS_DEV = process.env.NODE_ENV === "development";
 
 /**
  * Ekran /nisza. Wybiera, co pokazać:
@@ -33,9 +32,9 @@ export function NiszaScreen() {
   const today = useNiszaToday(dateKey);
 
   if (!progress || !dateKey || today.status === "loading") {
-    return <Shell><NiszaSkeleton /></Shell>;
+    return <GameShell><NiszaSkeleton /></GameShell>;
   }
-  if (!today.data) return <Shell><LoadError onRetry={today.reload} /></Shell>;
+  if (!today.data) return <GameShell><LoadError onRetry={today.reload} /></GameShell>;
 
   const { editionId, edition, totalPlayers } = today.data;
   const saved = getDayResult(progress, "nisza", dateKey);
@@ -64,7 +63,7 @@ export function NiszaScreen() {
   };
 
   return (
-    <Shell>
+    <GameShell>
       {saved && !startedOn ? (
         <NiszaSummary
           score={saved.score}
@@ -84,41 +83,8 @@ export function NiszaScreen() {
         />
       )}
 
-      {IS_DEV && (
-        <button
-          type="button"
-          onClick={resetToday}
-          className="mx-auto mt-8 rounded-md border border-dashed border-border px-3 py-1.5 font-mono text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          [DEV] Resetuj dzisiejszą grę
-        </button>
-      )}
-    </Shell>
-  );
-}
-
-function Shell({ children }: { children: ReactNode }) {
-  return <div className="mx-auto flex w-full max-w-md flex-col px-4 py-6 md:py-10">{children}</div>;
-}
-
-function LoadError({ onRetry }: { onRetry: () => void }) {
-  return (
-    <section
-      role="alert"
-      className="flex flex-col items-center rounded-3xl border border-border bg-card px-6 py-9 text-center"
-    >
-      <h1 className="font-display text-[1.75rem] leading-tight font-extrabold tracking-tight text-balance font-condensed">
-        Nie udało się wczytać gry
-      </h1>
-      <p className="mt-3 text-muted-foreground">Sprawdź połączenie z internetem.</p>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="mt-7 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-full bg-foreground text-base font-semibold text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-      >
-        Spróbuj ponownie
-      </button>
-    </section>
+      <DevResetButton onReset={resetToday} />
+    </GameShell>
   );
 }
 

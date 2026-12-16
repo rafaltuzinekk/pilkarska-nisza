@@ -3,6 +3,7 @@ import { GameIcon } from "@/components/icons/game-icons";
 import { Badge } from "@/components/ui/badge";
 import type { Game } from "@/lib/games";
 import { cn } from "@/lib/utils";
+import { ModeTileStatus } from "./mode-tile-status";
 
 /** Kompaktowy kafelek pobocznego trybu (sekcja „Inne tryby”). */
 export function ModeTile({ game }: { game: Game }) {
@@ -26,10 +27,12 @@ export function ModeTile({ game }: { game: Game }) {
         <span className={cn("font-medium leading-tight", soon && "text-muted-foreground")}>
           {game.name}
         </span>
-        {soon && (
+        {soon ? (
           <Badge variant="outline" className="text-muted-foreground">
             Wkrótce
           </Badge>
+        ) : (
+          <ModeTileStatus gameId={game.id} />
         )}
       </span>
     </Link>

@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { CopyResultButton } from "@/components/game/copy-result-button";
 import type { NiszaRoundResult } from "@/lib/nisza/game";
 import { withLivePercents } from "@/lib/nisza/live-stats";
 import { formatShareText, rarestPick, scorePercentile } from "@/lib/nisza/stats";
 import { NISZA_MAX_SCORE, type NiszaEdition } from "@/lib/nisza/types";
 import { cn } from "@/lib/utils";
-import { CopyResultButton } from "./copy-result-button";
 import { RoundTiles } from "./round-tiles";
 import { ScoreHistogram } from "./score-histogram";
 import { StadiumProgress } from "./stadium-progress";

@@ -150,6 +150,20 @@ export function isDateKey(value: string): boolean {
   return toDateKey(Number(m[1]), Number(m[2]), Number(m[3])) === value;
 }
 
+const longDateFormatter = new Intl.DateTimeFormat("pl-PL", {
+  // Klucz to sama data kalendarzowa, więc bez przeliczania stref.
+  timeZone: "UTC",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** "2026-12-16" → „16 grudnia 2026”. */
+export function formatDateKey(key: string): string {
+  if (!isDateKey(key)) throw new Error(`Niepoprawny klucz daty: ${key}`);
+  return longDateFormatter.format(new Date(`${key}T00:00:00Z`));
+}
+
 /** Przesuwa klucz daty o `days` dni (ujemne = wstecz). */
 export function shiftDateKey(key: string, days: number): string {
   const m = DATE_KEY_RE.exec(key);

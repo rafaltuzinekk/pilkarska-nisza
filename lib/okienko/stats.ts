@@ -61,10 +61,14 @@ function average(values: readonly number[]): number | null {
 
 type ScaledQuestion = Pick<OkienkoQuestion, "correctValue" | "unitLabel">;
 
-/** Przedział strzału na osi od −1 (10× za mało) przez 0 (trafienie) do 1 (10× za dużo). */
-function bucketIndex(guess: number, { correctValue, unitLabel }: ScaledQuestion): number {
+/** Miejsce strzału na osi wykresu: od −1 (10× za mało) przez 0 (trafienie) do 1 (10× za dużo). */
+export function axisPosition(guess: number, { correctValue, unitLabel }: ScaledQuestion): number {
   const size = guessDistance(guess, correctValue, unitLabel);
-  const position = Math.max(-1, Math.min(1, guess < correctValue ? -size : size));
+  return Math.max(-1, Math.min(1, guess < correctValue ? -size : size));
+}
+
+function bucketIndex(guess: number, question: ScaledQuestion): number {
+  const position = axisPosition(guess, question);
   const index = Math.floor(((position + 1) / 2) * DISTRIBUTION_BUCKET_COUNT);
   return Math.min(DISTRIBUTION_BUCKET_COUNT - 1, index);
 }

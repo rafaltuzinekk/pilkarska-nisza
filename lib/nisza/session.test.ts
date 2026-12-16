@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isUuid } from "../uuid";
-import { clearNiszaSessionId, getNiszaSessionId, NISZA_SESSION_KEY } from "./session";
+import {
+  clearNiszaSessionId,
+  findNiszaSessionId,
+  getNiszaSessionId,
+  NISZA_SESSION_KEY,
+} from "./session";
 
 const store = new Map<string, string>();
 
@@ -24,6 +29,13 @@ describe("sessionId", () => {
     expect(isUuid(id)).toBe(true);
     expect(store.get(NISZA_SESSION_KEY)).toBe(id);
     expect(getNiszaSessionId()).toBe(id);
+  });
+
+  it("findNiszaSessionId zwraca istniejące id, ale nie tworzy nowego", () => {
+    expect(findNiszaSessionId()).toBeNull();
+    expect(store.size).toBe(0);
+    const id = getNiszaSessionId();
+    expect(findNiszaSessionId()).toBe(id);
   });
 
   it("po wyczyszczeniu jest nowe, a uszkodzony zapis zostaje zastąpiony", () => {

@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { useGameProgress } from "@/components/progress/use-game-progress";
-import { useTodayKey } from "@/components/progress/use-today-key";
+import { useTodayResult } from "@/components/progress/use-today-result";
 import type { GameId } from "@/lib/games";
-import { getDayResult } from "@/lib/storage";
 
 interface FeaturedGameActionProps {
   gameId: GameId;
@@ -18,9 +16,7 @@ interface FeaturedGameActionProps {
  * tak jak w prerenderowanym HTML.
  */
 export function FeaturedGameAction({ gameId, href }: FeaturedGameActionProps) {
-  const progress = useGameProgress();
-  const todayKey = useTodayKey();
-  const today = progress && todayKey ? getDayResult(progress, gameId, todayKey) : null;
+  const today = useTodayResult(gameId);
 
   return (
     <>
