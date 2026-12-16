@@ -1,6 +1,7 @@
 import { connection } from "next/server";
+import { jsonNoStore, serverError } from "@/lib/api-response";
 import type { NiszaTodayResponse } from "@/lib/nisza/api";
-import { jsonNoStore, loadLiveEdition, serverError } from "@/lib/nisza/server";
+import { loadLiveEdition } from "@/lib/nisza/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { warsawDateKey } from "@/lib/time";
 

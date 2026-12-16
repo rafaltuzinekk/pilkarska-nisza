@@ -1,6 +1,7 @@
+import { jsonNoStore, serverError } from "@/lib/api-response";
 import { parseSubmitPayload, type NiszaSubmitResponse } from "@/lib/nisza/api";
 import { verifySubmission } from "@/lib/nisza/live-stats";
-import { jsonNoStore, loadLiveEdition, saveNiszaResult, serverError } from "@/lib/nisza/server";
+import { loadLiveEdition, saveNiszaResult } from "@/lib/nisza/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { warsawDateKey } from "@/lib/time";
 

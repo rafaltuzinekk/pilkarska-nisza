@@ -4,6 +4,7 @@
  */
 
 import "server-only";
+import { check } from "../supabase/check";
 import type { createSupabaseServerClient } from "../supabase/server";
 import { buildHistogramBuckets, smoothAnswerPercents, type VerifiedRound } from "./live-stats";
 import {
@@ -55,11 +56,6 @@ const EDITION_COLUMNS = `
 
 /** Supabase zwraca domyślnie najwyżej 1000 wierszy na zapytanie. */
 const SCORES_PAGE_SIZE = 1000;
-
-/** Zamienia błąd Supabase na wyjątek z informacją, który krok zawiódł. */
-function check(error: { message: string } | null, step: string): void {
-  if (error) throw new Error(`${step}: ${error.message}`);
-}
 
 /** Wszystkie wyniki edycji, pobierane stronami aż do pełnej liczby. */
 async function fetchScores(db: Db, editionId: string): Promise<number[]> {
@@ -172,17 +168,4 @@ export async function saveNiszaResult(db: Db, result: ResultToSave): Promise<boo
   });
   check(error, "Zapis wyniku");
   return data === true;
-}
-
-// ─── Odpowiedzi HTTP ──────────────────────────────────────────────────────────
-
-/** JSON, którego nie wolno zapisać w żadnej pamięci podręcznej. */
-export function jsonNoStore(body: unknown, status = 200): Response {
-  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-/** 500 bez szczegółów dla gracza; przyczyna trafia tylko do logu serwera. */
-export function serverError(where: string, error: unknown): Response {
-  console.error(`[${where}]`, error instanceof Error ? error.message : error);
-  return jsonNoStore({ error: "Błąd serwera" }, 500);
 }

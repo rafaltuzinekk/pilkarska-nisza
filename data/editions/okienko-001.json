@@ -1,0 +1,57 @@
+{
+  "editionNumber": 1,
+  "dateKey": "2026-12-16",
+  "questions": [
+    {
+      "orderIndex": 1,
+      "prompt": "Ile goli strzeliła reprezentacja Polski na mistrzostwach świata w 1974 roku?",
+      "correctValue": 16,
+      "unitLabel": "gole",
+      "note": "To najwięcej ze wszystkich drużyn tamtego turnieju. 7 goli zdobył król strzelców Grzegorz Lato, a Polska zajęła 3. miejsce.",
+      "sources": ["https://www.espn.co.uk/football/story/_/id/37363978/1974"]
+    },
+    {
+      "orderIndex": 2,
+      "prompt": "W którym roku na mistrzostwach świata po raz pierwszy obowiązywały żółte i czerwone kartki?",
+      "correctValue": 1970,
+      "unitLabel": "rok",
+      "note": "Sędziego Kena Astona zainspirowały światła drogowe. Na mundialu w Meksyku nikt jednak nie zobaczył czerwonej kartki; pierwszą pokazano dopiero w 1974 roku.",
+      "sources": [
+        "https://www.smithsonianmag.com/arts-culture/who-invented-yellow-card-180951915/",
+        "https://olympics.com/en/news/football-yellow-card-rules-history"
+      ]
+    },
+    {
+      "orderIndex": 3,
+      "prompt": "Ile goli padło na mistrzostwach świata w Katarze w 2022 roku? Nie licz serii rzutów karnych.",
+      "correctValue": 172,
+      "unitLabel": "gole",
+      "note": "Turniej o jednego gola pobił ówczesny rekord mundiali: 171 trafień z 1998 i 2014 roku.",
+      "sources": [
+        "https://www.fifa.com/news/one-month-on-5-billion-engaged-with-the-fifa-world-cup-qatar-2022-tm",
+        "https://publications.fifa.com/en/annual-report-2022/tournaments-and-events/fifa-world-cup-quatar-2022/fifa-world-cup-qatar-2022-in-numbers/"
+      ]
+    },
+    {
+      "orderIndex": 4,
+      "prompt": "22 września 2015 roku Robert Lewandowski strzelił Wolfsburgowi 5 goli. Ile sekund minęło od pierwszego do piątego?",
+      "correctValue": 539,
+      "unitLabel": "sekundy",
+      "note": "Czyli 8 minut i 59 sekund: rekord Bundesligi wpisany do Księgi rekordów Guinnessa. Lewandowski wszedł na boisko po przerwie, a Bayern wygrał 5:1.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/407582-fastest-five-goals-in-a-bundesliga-football-soccer-match-by-an-individual"
+      ]
+    },
+    {
+      "orderIndex": 5,
+      "prompt": "Ilu widzów łącznie zasiadło na trybunach podczas wszystkich meczów Euro 2012 w Polsce i Ukrainie?",
+      "correctValue": 1440896,
+      "unitLabel": "widzowie",
+      "note": "Rozegrano 31 meczów, więc na jeden przypadało średnio ponad 46 tysięcy kibiców. 15 spotkań odbyło się w Polsce, a 16 w Ukrainie.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/107436-largest-attendance-at-soccer-uefa-european-championships",
+        "https://en.wikipedia.org/wiki/UEFA_Euro_2012_statistics"
+      ]
+    }
+  ]
+}

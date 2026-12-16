@@ -1,50 +1,28 @@
 /**
- * Seed Niszy: wczytuje data/editions/*.json i zapisuje edycje w Supabase.
+ * Seed Niszy: wczytuje data/editions/nisza-*.json i zapisuje edycje w Supabase.
  * Uruchomienie: npm run db:seed
  *
  * Można go powtarzać bez szkody: aktualizuje treść pytań i odpowiedzi, a nie rusza
  * nisza_submissions ani picks_count.
  */
 
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import {
   planAnswerSync,
   prepareEditions,
   toAnswerBatches,
   toQuestionRow,
-  type EditionFile,
   type ExistingAnswer,
 } from "../lib/nisza/seed";
 import type { NiszaEdition } from "../lib/nisza/types";
+import { check } from "../lib/supabase/check";
 import { createSupabaseServerClient } from "../lib/supabase/server";
-
-const EDITIONS_DIR = path.join(process.cwd(), "data", "editions");
+import { readEditionFiles } from "./read-editions";
 
 type Db = ReturnType<typeof createSupabaseServerClient>;
 
 interface ExistingQuestion {
   order_index: number;
   nisza_answers: ExistingAnswer[];
-}
-
-async function readEditionFiles(): Promise<EditionFile[]> {
-  const names = (await readdir(EDITIONS_DIR)).filter((n) => n.endsWith(".json")).sort();
-  return Promise.all(
-    names.map(async (fileName) => {
-      const text = await readFile(path.join(EDITIONS_DIR, fileName), "utf8");
-      try {
-        return { fileName, data: JSON.parse(text) as unknown };
-      } catch (error) {
-        throw new Error(`${fileName}: niepoprawny JSON (${(error as Error).message})`);
-      }
-    }),
-  );
-}
-
-/** Zamienia błąd Supabase na wyjątek z informacją, który krok zawiódł. */
-function check(error: { message: string } | null, step: string): void {
-  if (error) throw new Error(`${step}: ${error.message}`);
 }
 
 /** Id edycji o danym numerze albo null. Pilnuje, żeby data nie należała do innej edycji. */
@@ -151,7 +129,7 @@ async function seedEdition(db: Db, edition: NiszaEdition): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const editions = prepareEditions(await readEditionFiles());
+  const editions = prepareEditions(await readEditionFiles("nisza-"));
   const db = createSupabaseServerClient();
   for (const edition of editions) {
     try {

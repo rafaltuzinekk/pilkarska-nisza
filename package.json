@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "db:seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed-nisza.ts"
+    "db:seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed-nisza.ts",
+    "db:seed:okienko": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed-okienko.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

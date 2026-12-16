@@ -1,14 +1,11 @@
-import { readFile } from "node:fs/promises";
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createTestDb, readMigration } from "./test-db";
 
-/** Migracje uruchomione w prawdziwym PostgreSQL w pamięci (PGlite), bez Supabase. */
 let db: PGlite;
 let editionId: string;
 /** Po jednej odpowiedzi: dwie z badanej edycji, jedna z innej. */
 let answers: { mine: string; second: string; foreign: string };
-
-const readMigration = (name: string) => readFile(new URL(name, import.meta.url), "utf8");
 
 async function insertId(sql: string, params: unknown[]): Promise<string> {
   const { rows } = await db.query<{ id: string }>(`${sql} returning id`, params);
@@ -50,18 +47,8 @@ async function picks(id: string): Promise<number> {
 }
 
 beforeAll(async () => {
-  db = await PGlite.create();
-  // Role i domyślne uprawnienia do funkcji, jakie Supabase tworzy w każdym projekcie.
-  await db.exec(`
-    create role anon; create role authenticated; create role service_role bypassrls;
-    grant usage on schema public to anon, authenticated, service_role;
-    alter default privileges in schema public
-      grant execute on functions to anon, authenticated, service_role;
-  `);
-  await db.exec(await readMigration("001_initial_schema.sql"));
-  const migration = await readMigration("002_submit_nisza_rpc.sql");
-  await db.exec(migration);
-  await db.exec(migration); // ponowne uruchomienie ma być nieszkodliwe
+  db = await createTestDb(["001_initial_schema.sql", "002_submit_nisza_rpc.sql"]);
+  await db.exec(await readMigration("002_submit_nisza_rpc.sql")); // powtórka ma być nieszkodliwa
 
   const first = await addEdition(1, "2026-12-16");
   const other = await addEdition(2, "2026-12-17");
