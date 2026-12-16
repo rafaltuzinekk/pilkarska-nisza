@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import mock from "../../data/mock/nisza.json";
+import mock from "../../data/editions/nisza-001.json";
 import { NISZA_TIERS, TIER_IDS, type NiszaEdition } from "./types";
 import { validateNiszaEdition } from "./validate";
 
@@ -14,7 +14,7 @@ describe("progi Piłkarskiej Niszy", () => {
   });
 });
 
-describe("paczka mock data/mock/nisza.json", () => {
+describe("paczka startowa data/editions/nisza-001.json", () => {
   it("przechodzi walidację bez błędów", () => {
     expect(validateNiszaEdition(edition)).toEqual([]);
   });

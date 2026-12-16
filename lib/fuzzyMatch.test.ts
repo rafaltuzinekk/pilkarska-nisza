@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import mock from "../data/mock/nisza.json";
+import mock from "../data/editions/nisza-001.json";
 import { editDistance, matchAnswer, maxTypos, normalizeText, type MatchResult } from "./fuzzyMatch";
 import type { NiszaAnswer, NiszaEdition } from "./nisza/types";
 

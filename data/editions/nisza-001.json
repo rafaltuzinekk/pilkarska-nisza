@@ -1,6 +1,6 @@
 {
   "editionNumber": 1,
-  "dateKey": "2026-12-14",
+  "dateKey": "2026-12-16",
   "questions": [
     {
       "id": "nisza-001-q1",
@@ -505,6 +505,39 @@
           "points": 55,
           "isGolden": false,
           "priorPercent": 3.05
+        },
+        {
+          "id": "q3-glik",
+          "canonicalName": "Kamil Glik",
+          "aliases": [
+            "Glik"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.9
+        },
+        {
+          "id": "q3-citko",
+          "canonicalName": "Marek Citko",
+          "aliases": [
+            "Citko"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.75
+        },
+        {
+          "id": "q3-kubiak",
+          "canonicalName": "Oskar Kubiak",
+          "aliases": [
+            "Kubiak"
+          ],
+          "tier": "WYJSCIOWA_11",
+          "points": 55,
+          "isGolden": false,
+          "priorPercent": 2.6
         },
         {
           "id": "q3-olisadebe",

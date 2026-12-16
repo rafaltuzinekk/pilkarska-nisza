@@ -3,7 +3,7 @@
  * każdego dnia; później w tym miejscu pobierzemy edycję z Supabase.
  */
 
-import mock from "../../data/mock/nisza.json";
+import mock from "../../data/editions/nisza-001.json";
 import type { NiszaEdition } from "./types";
 
 export function getNiszaEdition(): NiszaEdition {
