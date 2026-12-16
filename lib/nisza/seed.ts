@@ -43,7 +43,7 @@ function validateFile(data: unknown): string[] {
     return validateNiszaEdition(data as NiszaEdition);
   } catch {
     // Walidator zakłada kształt NiszaEdition; brak np. tablicy questions kończy się wyjątkiem.
-    return ["Plik nie ma struktury edycji (editionNumber, dateKey, questions, mockHistogramBuckets)"];
+    return ["Plik nie ma struktury edycji (editionNumber, dateKey, questions, histogramBuckets)"];
   }
 }
 

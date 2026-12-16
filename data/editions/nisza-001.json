@@ -1451,7 +1451,7 @@
       ]
     }
   ],
-  "mockHistogramBuckets": [
+  "histogramBuckets": [
     {
       "min": 0,
       "max": 24,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 import {
   createNiszaGame,
   NISZA_ANSWER_MS,
@@ -9,6 +9,7 @@ import {
   roundsToPersist,
   totalScore,
   type NiszaDayDetails,
+  type NiszaRoundResult,
 } from "@/lib/nisza/game";
 import { clearNiszaRun, readNiszaRun, writeNiszaRun } from "@/lib/nisza/run";
 import {
@@ -27,10 +28,13 @@ import { StadiumProgress } from "./stadium-progress";
 
 interface NiszaGameProps {
   edition: NiszaEdition;
+  totalPlayers: number;
   /** Dzień gry ustalony przy montażu — północ w trakcie gry jej nie przerywa. */
   dateKey: string;
   /** Wywoływane przy „Rozpocznij” — od tej chwili ekran nie przełącza się na zapisany wynik. */
   onStart: () => void;
+  /** Wywoływane raz, gdy znane są wszystkie rundy i wynik jest już zapisany lokalnie. */
+  onFinish: (rounds: readonly NiszaRoundResult[]) => void;
 }
 
 /**
@@ -38,7 +42,13 @@ interface NiszaGameProps {
  * localStorage i widokiem. Montowana wyłącznie w przeglądarce (po wczytaniu postępu),
  * więc leniwa inicjalizacja może od razu odczytać przerwany przebieg.
  */
-export function NiszaGame({ edition, dateKey, onStart }: NiszaGameProps) {
+export function NiszaGame({
+  edition,
+  totalPlayers,
+  dateKey,
+  onStart,
+  onFinish,
+}: NiszaGameProps) {
   const [state, dispatch] = useReducer(niszaReducer, null, () =>
     createNiszaGame(
       edition.questions,
@@ -47,6 +57,14 @@ export function NiszaGame({ edition, dateKey, onStart }: NiszaGameProps) {
   );
   const { phase, index, rounds, questions } = state;
   const score = totalScore(rounds);
+
+  // Efekt zapisu działa kilka razy po ostatniej rundzie (zmiana fazy, Strict Mode, powrót na stronę).
+  const finishReported = useRef(false);
+  const reportFinish = useEffectEvent(() => {
+    if (finishReported.current) return;
+    finishReported.current = true;
+    onFinish(rounds);
+  });
 
   // Zapis po każdej zmianie fazy: przebieg (do wznowienia) albo — po 5. rundzie — wynik dnia.
   useEffect(() => {
@@ -60,6 +78,7 @@ export function NiszaGame({ edition, dateKey, onStart }: NiszaGameProps) {
         details,
       });
       clearNiszaRun();
+      reportFinish();
       return;
     }
     writeNiszaRun({
@@ -70,7 +89,9 @@ export function NiszaGame({ edition, dateKey, onStart }: NiszaGameProps) {
   }, [phase, index, rounds, questions, dateKey, edition.editionNumber]);
 
   if (phase === "finished") {
-    return <NiszaSummary score={score} rounds={rounds} edition={edition} />;
+    return (
+      <NiszaSummary score={score} rounds={rounds} edition={edition} totalPlayers={totalPlayers} />
+    );
   }
 
   if (phase === "intro") {

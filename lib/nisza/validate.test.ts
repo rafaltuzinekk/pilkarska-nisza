@@ -55,7 +55,7 @@ describe("paczka startowa data/editions/nisza-001.json", () => {
   });
 
   it("histogram: 20 kubełków po 25 pkt od 0 do 500", () => {
-    const b = edition.mockHistogramBuckets;
+    const b = edition.histogramBuckets;
     expect(b).toHaveLength(20);
     expect(b[0]).toMatchObject({ min: 0, max: 24 });
     expect(b[19]).toMatchObject({ min: 475, max: 500 });
@@ -117,7 +117,7 @@ describe("validateNiszaEdition wykrywa błędy", () => {
 
   it("dziura w histogramie", () => {
     const e = clone();
-    e.mockHistogramBuckets.splice(5, 1);
+    e.histogramBuckets.splice(5, 1);
     expect(validateNiszaEdition(e).join("\n")).toMatch(/przerwa lub nakładanie/);
   });
 });

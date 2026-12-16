@@ -105,7 +105,7 @@ export function validateNiszaEdition(edition: NiszaEdition): string[] {
   for (const q of edition.questions) errors.push(...validateQuestion(q));
 
   // Kubełki histogramu: posortowane, ciągłe, rozłączne, od 0 do 500.
-  const buckets = edition.mockHistogramBuckets;
+  const buckets = edition.histogramBuckets;
   if (buckets.length === 0) {
     errors.push("Brak kubełków histogramu");
   } else {

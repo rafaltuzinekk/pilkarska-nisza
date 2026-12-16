@@ -13,7 +13,7 @@ import {
 import type { NiszaAnswer, NiszaTier } from "./types";
 
 const edition = getNiszaEdition();
-const buckets = edition.mockHistogramBuckets;
+const buckets = edition.histogramBuckets;
 const tiers = (...list: (NiszaTier | null)[]) => list.map((tier) => ({ tier }));
 
 describe("activeBucketIndex", () => {

@@ -37,7 +37,7 @@ export function isNiszaTier(value: unknown): value is NiszaTier {
 
 /** Jedna poprawna odpowiedź z puli pytania. */
 export interface NiszaAnswer {
-  /** Unikalne w obrębie pytania, np. "q1-steaua". */
+  /** Unikalne w obrębie pytania: UUID z bazy, w pliku JSON np. "q1-steaua". */
   id: string;
   /** Nazwa pokazywana graczowi i wstawiana do inputa przy sugestii. */
   canonicalName: string;
@@ -48,7 +48,10 @@ export interface NiszaAnswer {
   points: number;
   /** true tylko dla tier === "ZLOTA_PILKA", dokładnie raz w pytaniu. */
   isGolden: boolean;
-  /** Odsetek graczy podających tę odpowiedź (na razie dane przykładowe). */
+  /**
+   * Odsetek graczy podających tę odpowiedź. W pliku JSON i w bazie to wartość startowa,
+   * a API zwraca ją już połączoną z prawdziwymi wyborami (patrz live-stats.ts).
+   */
   priorPercent: number;
   /** Jednozdaniowa ciekawostka pokazywana po grze na liście odpowiedzi. */
   note?: string;
@@ -79,6 +82,6 @@ export interface NiszaEdition {
   /** "RRRR-MM-DD" w czasie polskim. */
   dateKey: string;
   questions: NiszaQuestion[];
-  /** Tymczasowy rozkład wyników graczy do histogramu (Sesja 2.4), pokrywa 0–500. */
-  mockHistogramBuckets: NiszaHistogramBucket[];
+  /** Rozkład wyników graczy, pokrywa 0–500. Z API: prawdziwe wyniki; w pliku JSON: dane przykładowe. */
+  histogramBuckets: NiszaHistogramBucket[];
 }

@@ -1,13 +1,13 @@
 /**
- * Źródło dziennej edycji Piłkarskiej Niszy. Na razie ta sama paczka mock obowiązuje
- * każdego dnia; później w tym miejscu pobierzemy edycję z Supabase.
+ * Paczka z data/editions/nisza-001.json jako gotowa edycja, wyłącznie do testów.
+ * Gra pobiera edycję z GET /api/nisza/today.
  */
 
-import mock from "../../data/editions/nisza-001.json";
+import edition001 from "../../data/editions/nisza-001.json";
 import type { NiszaEdition } from "./types";
 
 export function getNiszaEdition(): NiszaEdition {
-  const edition = mock as NiszaEdition;
+  const edition = edition001 as NiszaEdition;
   return {
     ...edition,
     questions: [...edition.questions].sort((a, b) => a.orderIndex - b.orderIndex),

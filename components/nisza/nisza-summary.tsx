@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { NiszaRoundResult } from "@/lib/nisza/game";
+import { withLivePercents } from "@/lib/nisza/live-stats";
 import { formatShareText, rarestPick, scorePercentile } from "@/lib/nisza/stats";
 import { NISZA_MAX_SCORE, type NiszaEdition } from "@/lib/nisza/types";
 import { cn } from "@/lib/utils";
@@ -15,11 +16,20 @@ interface NiszaSummaryProps {
   /** `null`, gdy zapis nie zawiera czytelnych szczegółów — pokazujemy wtedy samą sumę. */
   rounds: readonly NiszaRoundResult[] | null;
   edition: NiszaEdition;
+  /** Liczba zapisanych wyników tej edycji, razem z wynikiem gracza, jeśli już dotarł. */
+  totalPlayers: number;
 }
 
 /** Podsumowanie dnia: wynik na tle innych graczy, 5 rozwijanych rund i kopiowanie wyniku. */
-export function NiszaSummary({ score, rounds, edition }: NiszaSummaryProps) {
-  const percentile = scorePercentile(edition.mockHistogramBuckets, score);
+export function NiszaSummary({
+  score,
+  rounds: savedRounds,
+  edition,
+  totalPlayers,
+}: NiszaSummaryProps) {
+  // Jedyny gracz nie ma się z kim porównać: połowa własnego kubełka dałaby „Dalej niż 50%”.
+  const percentile = totalPlayers > 1 ? scorePercentile(edition.histogramBuckets, score) : null;
+  const rounds = savedRounds && withLivePercents(savedRounds, edition);
   const best = rounds && rarestPick(rounds);
 
   return (
@@ -53,7 +63,7 @@ export function NiszaSummary({ score, rounds, edition }: NiszaSummaryProps) {
         )}
         <div className="mt-5 w-full">
           <ScoreHistogram
-            buckets={edition.mockHistogramBuckets}
+            buckets={edition.histogramBuckets}
             score={score}
             percentile={percentile}
           />

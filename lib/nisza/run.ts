@@ -9,7 +9,8 @@
 import { parseNiszaRounds, type NiszaRoundResult } from "./game";
 
 export const NISZA_RUN_KEY = "pilkarska-nisza:nisza-run";
-export const NISZA_RUN_VERSION = 1;
+/** 2: id pytań i odpowiedzi to UUID z bazy; przebieg ze starymi id nie przeszedłby weryfikacji API. */
+export const NISZA_RUN_VERSION = 2;
 
 export interface NiszaRun {
   version: typeof NISZA_RUN_VERSION;
